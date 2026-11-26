@@ -4,6 +4,7 @@ import { errMsg } from '../api/client';
 import type { Material, Page } from '../types';
 import MaterialCard from '../components/MaterialCard';
 import Pagination from '../components/Pagination';
+import ErrorRetry from '../components/ErrorRetry';
 
 export default function Dashboard() {
   const [page, setPage] = useState(1);
@@ -26,15 +27,10 @@ export default function Dashboard() {
     <section>
       <h1 className="text-3xl font-bold mb-4">Materiales</h1>
       {loading && <p>Cargando...</p>}
-      {!loading && msg && (
-        <div className="space-y-2">
-          <p className="error">{msg}</p>
-          <button className="btn" onClick={() => setRetry(retry + 1)}>Reintentar</button>
-        </div>
-      )}
+      {!loading && msg && <ErrorRetry message={msg} onRetry={() => setRetry(retry + 1)} />}
       {!loading && !msg && data?.items.length === 0 && <p>No hay materiales.</p>}
       {!loading && !msg && (
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {data?.items.map((m) => <MaterialCard key={m.id} material={m} />)}
         </div>
       )}

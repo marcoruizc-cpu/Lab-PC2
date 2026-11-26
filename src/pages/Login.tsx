@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
 import { errMsg } from '../api/client';
 import Field from '../components/Field';
+import Alert from '../components/Alert';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -27,9 +28,9 @@ export default function Login() {
       <Field label="Contraseña">
         <input className="input" type="password" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} />
       </Field>
-      {msg && <p className="error">{msg}</p>}
-      <button className="btn">Ingresar</button>
-      <Link className="block text-blue-600" to="/register">Crear cuenta</Link>
+      {msg && <Alert type="error">{msg}</Alert>}
+      <button className="btn w-full">Ingresar</button>
+      <Link className="link block" to="/register">Crear cuenta</Link>
     </form>
   );
 }

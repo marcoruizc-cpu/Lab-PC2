@@ -3,12 +3,12 @@ import type { Material } from '../types';
 
 export default function MaterialCard({ material }: { material: Material }) {
   return (
-    <article className="panel">
+    <article className="panel space-y-1">
       <h2 className="font-bold text-xl">{material.title}</h2>
-      <p>Autor: {material.author}</p>
-      <p>Categoría: {material.category}</p>
-      <p>Ejemplares disponibles: {material.availableCopies}</p>
-      <Link className="text-blue-600" to={`/materials/${material.id}`}>Ver detalle</Link>
+      <p><span className="font-medium">Autor:</span> {material.author}</p>
+      <p><span className="font-medium">Categoría:</span> {material.category}</p>
+      <p><span className="font-medium">Ejemplares disponibles:</span> {material.availableCopies}</p>
+      <Link className="link inline-block mt-2" to={`/materials/${material.id}`}>Ver detalle →</Link>
     </article>
   );
 }

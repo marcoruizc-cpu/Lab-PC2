@@ -1,5 +1,9 @@
-import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
+
+// Clase del enlace del menú: resalta la ruta activa
+const navClass = ({ isActive }: { isActive: boolean }) =>
+  isActive ? 'font-semibold underline' : 'hover:underline';
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -8,10 +12,10 @@ export default function Layout() {
   return (
     <>
       <nav className="bg-gray-900 text-white p-4 flex justify-between items-center">
-        <div className="flex gap-4 items-center">
-          <b>BibliotecaActiva</b>
-          <Link to="/dashboard">Materiales</Link>
-          <Link to="/my-loans">Mis préstamos</Link>
+        <div className="flex gap-5 items-center">
+          <b className="text-lg">BibliotecaActiva</b>
+          <NavLink className={navClass} to="/dashboard">Materiales</NavLink>
+          <NavLink className={navClass} to="/my-loans">Mis préstamos</NavLink>
         </div>
         <button className="btn" onClick={logout}>Cerrar sesión</button>
       </nav>

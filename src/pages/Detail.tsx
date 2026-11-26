@@ -5,6 +5,7 @@ import { materialService } from '../services/materialService';
 import { errMsg, errCode } from '../api/client';
 import type { Material } from '../types';
 import Field from '../components/Field';
+import Alert from '../components/Alert';
 
 export default function Detail() {
   const id = useParams().id!;
@@ -34,30 +35,33 @@ export default function Detail() {
       setOk(`Préstamo #${loan.id} registrado por ${loan.days} días`);
       setDays('');
     } catch (err) {
+      // 409: sin ejemplares
       setMsg(errCode(err) === 'NO_COPIES' ? 'El material ya no tiene ejemplares disponibles.' : errMsg(err));
     }
     await load(); // GET de nuevo: estado actual del servidor
     setSending(false);
   };
 
-  if (!material) return <p>{msg || 'Cargando...'}</p>;
+  if (!material) return msg ? <Alert type="error">{msg}</Alert> : <p>Cargando...</p>;
 
   return (
     <section className="space-y-4">
-      <Link className="text-blue-600" to="/dashboard">Volver</Link>
+      <Link className="link" to="/dashboard">← Volver</Link>
       <div className="panel space-y-1">
         <h1 className="text-2xl font-bold">{material.title}</h1>
-        <p>Descripción: {material.description}</p>
-        <p>Autor: {material.author}</p>
-        <p>Categoría: {material.category}</p>
-        <p>Ejemplares disponibles: {material.availableCopies}</p>
+        <p><span className="font-medium">Descripción:</span> {material.description}</p>
+        <p><span className="font-medium">Autor:</span> {material.author}</p>
+        <p><span className="font-medium">Categoría:</span> {material.category}</p>
+        <p><span className="font-medium">Ejemplares disponibles:</span> {material.availableCopies}</p>
       </div>
       <form onSubmit={submit} noValidate className="panel space-y-3">
+        <h2 className="text-xl font-bold">Solicitar préstamo</h2>
         <Field label="Días de Préstamo" error={error}>
-          <input className="input" type="number" value={days} onChange={(e) => setDays(e.target.value)} />
+          <input className="input" type="number" min={1} max={7} placeholder="Entre 1 y 7"
+                 value={days} onChange={(e) => setDays(e.target.value)} />
         </Field>
-        {msg && <p className="error">{msg}</p>}
-        {ok && <p className="text-green-700">{ok}</p>}
+        {msg && <Alert type="error">{msg}</Alert>}
+        {ok && <Alert type="success">{ok}</Alert>}
         <button className="btn" disabled={sending}>{sending ? 'Enviando...' : 'Solicitar préstamo'}</button>
       </form>
     </section>
