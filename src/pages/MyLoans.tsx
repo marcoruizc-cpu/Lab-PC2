@@ -5,16 +5,15 @@ import type { Loan } from '../types';
 import Alert from '../components/Alert';
 import ErrorRetry from '../components/ErrorRetry';
 
-// Estado del enum -> texto en pantalla
 const STATUS = { ACTIVE: 'Activo', RETURNED: 'Devuelto' };
 
 export default function MyLoans() {
   const [loans, setLoans] = useState<Loan[]>([]);
   const [loading, setLoading] = useState(true);
-  const [msg, setMsg] = useState('');           // error al cargar la lista
-  const [actionMsg, setActionMsg] = useState(''); // error de la devolución
+  const [msg, setMsg] = useState('');
+  const [actionMsg, setActionMsg] = useState('');
   const [ok, setOk] = useState('');
-  const [busyId, setBusyId] = useState<number | null>(null); // préstamo en curso
+  const [busyId, setBusyId] = useState<number | null>(null);
 
   const load = () => {
     setLoading(true);
@@ -68,7 +67,6 @@ export default function MyLoans() {
                 <td className="p-2">{l.days}</td>
                 <td className="p-2">{STATUS[l.status]}</td>
                 <td className="p-2">
-                  {/* Solo se puede devolver un préstamo ACTIVE */}
                   {l.status === 'ACTIVE' && (
                     <button className="btn" disabled={busyId !== null} onClick={() => giveBack(l)}>
                       {busyId === l.id ? 'Devolviendo...' : 'Devolver'}

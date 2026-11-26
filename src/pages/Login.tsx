@@ -16,7 +16,7 @@ export default function Login() {
     try {
       await authService.login(f.email, f.password);
       navigate('/dashboard');
-    } catch (err) { setMsg(errMsg(err)); } // 401: "Correo o contraseña incorrectos."
+    } catch (err) { setMsg(errMsg(err)); }
   };
 
   return (

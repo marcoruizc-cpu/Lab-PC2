@@ -13,7 +13,6 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState('');
 
-  // Un GET al servidor cada vez que cambia la página (o se reintenta)
   useEffect(() => {
     setLoading(true);
     setMsg('');

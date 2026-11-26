@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 
 interface Props { type: 'error' | 'success'; children: ReactNode }
 
-// Mensaje de feedback (error o confirmación)
 export default function Alert({ type, children }: Props) {
   const color = type === 'error'
     ? 'bg-red-50 border-red-300 text-red-700'

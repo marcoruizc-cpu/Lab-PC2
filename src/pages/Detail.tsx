@@ -23,7 +23,6 @@ export default function Detail() {
     e.preventDefault();
     setMsg(''); setOk('');
     const n = Number(days);
-    // Validación antes de enviar: entero entre 1 y 7
     if (!days.trim() || !Number.isInteger(n) || n < 1 || n > 7) {
       setError('Ingresa un número entero entre 1 y 7');
       return;
@@ -35,7 +34,6 @@ export default function Detail() {
       setOk(`Préstamo #${loan.id} registrado por ${loan.days} días`);
       setDays('');
     } catch (err) {
-      // 409: sin ejemplares
       setMsg(errCode(err) === 'NO_COPIES' ? 'El material ya no tiene ejemplares disponibles.' : errMsg(err));
     }
     await load(); // GET de nuevo: estado actual del servidor

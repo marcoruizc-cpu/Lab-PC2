@@ -1,13 +1,11 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
 
-// Clase del enlace del menú: resalta la ruta activa
 const navClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? 'font-semibold underline' : 'hover:underline';
 
 export default function Layout() {
   const navigate = useNavigate();
-  // Cierre de sesión manual: borra el token y vuelve al login
   const logout = () => { authService.logout(); navigate('/login'); };
   return (
     <>

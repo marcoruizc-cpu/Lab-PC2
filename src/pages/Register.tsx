@@ -23,7 +23,7 @@ export default function Register() {
     try {
       await authService.register(f.name.trim(), f.email, f.password);
       navigate('/login');
-    } catch (err) { setMsg(errMsg(err)); } // p. ej. 409 EMAIL_EXISTS
+    } catch (err) { setMsg(errMsg(err)); }
   };
 
   return (
