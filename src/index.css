@@ -1,0 +1,5 @@
+@import "tailwindcss";
+.input { @apply w-full border rounded p-2; }
+.btn   { @apply bg-blue-600 text-white rounded px-4 py-2 disabled:opacity-50; }
+.panel { @apply bg-white border rounded-lg p-5; }
+.error { @apply text-red-600 text-sm; }
